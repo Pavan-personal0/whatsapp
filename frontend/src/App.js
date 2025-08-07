@@ -813,7 +813,10 @@ const AuthPage = () => {
       } else {
         await signup(formData.email, formData.password, formData.restaurant_name, formData.phone);
       }
-      navigate('/dashboard');
+      // Small delay to ensure token is set
+      setTimeout(() => {
+        navigate('/dashboard');
+      }, 100);
     } catch (error) {
       setError(error.response?.data?.detail || 'Something went wrong');
     }
